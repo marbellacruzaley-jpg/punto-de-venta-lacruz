@@ -87,6 +87,7 @@ Menú ▸ **Inventario**. Se cargó el 30/11/2026 con 64 artículos (55 imágene
 - **Nuevo artículo**: nombre, categoría, precio, oferta, costo, altura, proveedor, código de barras del fabricante (opcional) y existencia inicial. El código se asigna solo (por ejemplo `TC-IMA-0056`).
 - **Foto**: en la ficha del artículo, toca el cuadro de la foto para tomarla con la cámara o elegirla de la galería. Se reduce sola y se guarda en Supabase Storage (carpeta `fotos`).
 - **Subir fotos**: selecciona varias fotos a la vez; cada archivo debe llamarse como el código del artículo (`TC-IMA-0041.webp`) y se acomoda solo.
+- **Ficha del artículo**: en Inventario, toca un artículo; en la venta, toca el botón ⓘ de la foto (o clic derecho en la computadora). Muestra la foto grande, precio, oferta, existencia, proveedor, notas y código de barras. Al tocar la foto se ve en pantalla completa. Desde la ficha: **Agregar a la venta**, **Editar ficha** e **Imprimir etiqueta**. `Esc` cierra.
 - **Entrada de mercancía** (suma piezas, con proveedor y nota) y **Conteo físico** (deja la existencia en lo contado). Cada movimiento queda registrado con quién, cuándo y por qué.
 - **Vender**: en la pantalla de venta aparecen pestañas por categoría con fotos, precio y piezas disponibles. Cada venta descuenta la existencia; si se cancela la venta, se regresa. Si se vende algo sin existencia, avisa pero no impide la venta.
 - Filtros: **Por verificar** y **Agotados**; búsqueda por nombre, código o categoría.

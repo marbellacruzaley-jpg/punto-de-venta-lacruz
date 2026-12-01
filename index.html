@@ -431,6 +431,49 @@ textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;backg
 .pvarts b{color:var(--ink)}
 .etprev{display:flex;justify-content:center}
 .etprev .lbl{width:252px;height:96px;border:1px dashed var(--line);border-radius:6px;background:#fff;color:#000}
+/* Ficha del artículo */
+.itile .ver{position:absolute;top:8px;left:8px;z-index:2;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--accent);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.itile .ver svg{width:18px;height:18px}
+.itile .ver:hover{background:var(--surface)}
+.sheet .card.ficha{max-width:980px;max-height:94%;gap:12px}
+.ficerrar{position:absolute;top:10px;right:12px;z-index:3;border:0;width:40px;height:40px;border-radius:50%;background:var(--surface-2);color:var(--ink);display:grid;place-items:center}
+.fibody{display:flex;flex-direction:column;gap:14px}
+.fifoto{width:100%;height:min(58vh,560px);border:0;border-radius:16px;padding:0;cursor:zoom-in}
+.fifoto img{object-fit:contain;background:var(--surface-2)}
+.fifoto.sinfoto{cursor:default;height:180px}
+.fifoto.sinfoto::after{content:"Sin foto";position:absolute;bottom:14px;font-size:.8rem;font-weight:700}
+.fiinfo{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fiinfo h3{font-size:1.6rem;line-height:1.15;padding-right:44px}
+.ficod{color:var(--muted)}
+.fitags:empty{display:none}
+.fitags .tag{margin:0 6px 0 0}
+.fipre{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1}
+.fipre s{font-size:1.1rem;font-weight:500;color:var(--muted);margin-right:8px}
+.fipre .of{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-soft);color:var(--ink);border-radius:6px;padding:2px 7px;vertical-align:6px;margin-left:8px}
+.fipre .sin{font-size:1.05rem;color:var(--gold)}
+.fiex{font-weight:700;font-size:1.02rem}
+.fiex small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.fiex.agot{color:var(--danger)}
+.fiex.poco{color:var(--gold)}
+.fidatos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.95rem}
+.fidatos dt{color:var(--muted)}
+.fidatos dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.fidatos dd a{color:var(--accent)}
+.fibc{background:#fff;color:#000;border-radius:10px;padding:8px 12px 6px;max-width:300px;border:1px solid var(--line)}
+.fibc svg{display:block;width:100%;height:46px;fill:#000}
+.fibc div{text-align:center;font:12px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.08em}
+.fiacc{display:flex;flex-direction:column;gap:10px}
+@media (min-width:760px){
+  .fibody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+  .fifoto{height:min(66vh,620px)}
+  .fiacc{flex-direction:row}.fiacc>*{flex:1}
+  .fiacc .btn.lg{min-height:52px}
+}
+.visor{position:fixed;inset:0;z-index:40;background:rgba(8,10,14,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px));cursor:zoom-out}
+.visor[hidden]{display:none}
+.visor img{max-width:100%;max-height:calc(100% - 48px);object-fit:contain;border-radius:6px}
+.visorpie{color:#fff;font-weight:700;margin-top:12px;text-align:center}
+.visorx{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;border:0;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
 /* Etiquetas para imprimir (hoja carta tipo 5160: 3 × 10 de 2.625 × 1 pulgadas) */
 #printArea{display:none}
 .lbl{box-sizing:border-box;padding:6px 11px 4px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#000}
@@ -1053,6 +1096,34 @@ body.en-venta .exito .exbtns button.x{flex:0 0 36px;width:36px}
       <button class="btn ghost" type="button" id="arVender">Agregar a la venta</button>
     </div>
     <div class="movs" id="arMovs"></div>
+  </div>
+</div>
+
+<!-- Hoja: ficha del artículo (consulta, con foto grande) -->
+<div class="sheet" id="sh-ficha" hidden>
+  <div class="scrim" data-close></div>
+  <div class="card ficha" role="dialog" aria-labelledby="fiNom">
+    <div class="grab"></div>
+    <button type="button" class="ficerrar" data-close aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="fibody">
+      <button type="button" class="fifoto foto" id="fiFoto" aria-label="Ver la foto en pantalla completa"></button>
+      <div class="fiinfo">
+        <div class="fitags" id="fiTags"></div>
+        <h3 id="fiNom"></h3>
+        <small class="num ficod" id="fiCod"></small>
+        <div class="fipre num" id="fiPre"></div>
+        <div class="fiex" id="fiEx"></div>
+        <dl class="fidatos" id="fiDatos"></dl>
+        <div class="fibc" id="fiBC"></div>
+      </div>
+    </div>
+    <div class="fiacc">
+      <button class="btn primary lg" type="button" id="fiVender">Agregar a la venta</button>
+      <div class="row2">
+        <button class="btn ghost" type="button" id="fiEditar">Editar ficha</button>
+        <button class="btn gold" type="button" id="fiEtiq">Imprimir etiqueta</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2999,6 +3070,7 @@ const nk = s => String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const money0 = x => money(x).replace('.00','');
 const fmtN = x => (Math.round(x*100)/100).toLocaleString('es-MX');
 const PROVISIONAL = /Identificación visual provisional; verificar nombre, cantidad y precio\.?/i;
+const IC_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>';
 const IC_CAJA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>';
 function invDe(k){ const n = nk(k); return n ? inv.find(a=>nk(a.codigo)===n) || null : null; }
 function invPorEscaneo(code){ const n = nk(code); return n.length<3 ? null : inv.find(a=>nk(a.codigo)===n || (a.cb && nk(a.cb)===n)) || null; }
@@ -3073,7 +3145,7 @@ function pintarMenu(){
 function itile(a){
   const p = precioDe(a), [sc, st] = stockTxt(a);
   const pr = p>0 ? (a.oferta>0 && a.precio>a.oferta ? `<s>${money0(a.precio)}</s> ` : '') + money0(p) : '<span class="var">Poner precio</span>';
-  return `<button class="tile itile" data-inv="${esc(a.codigo)}"><span class="qty" hidden></span>${fotoBox(a)}<span class="nm">${esc(a.producto)}</span><span class="pr num">${pr}</span><span class="st ${sc}">${st}</span></button>`;
+  return `<button class="tile itile" data-inv="${esc(a.codigo)}"><span class="qty" hidden></span><span class="ver" data-ficha="${esc(a.codigo)}" role="button" aria-label="Ver ficha de ${esc(a.producto)}" title="Ver ficha">${IC_INFO}</span>${fotoBox(a)}<span class="nm">${esc(a.producto)}</span><span class="pr num">${pr}</span><span class="st ${sc}">${st}</span></button>`;
 }
 $('mTabs').addEventListener('click', e=>{
   const b = e.target.closest('[data-tab]'); if(!b) return;
@@ -3090,6 +3162,7 @@ $('mBuscar').addEventListener('keydown', e=>{
   if(elegido){ venderArticulo(elegido); $('mBuscar').value = ''; pintarMenu(); }
 });
 $('igrid').addEventListener('click', e=>{
+  const f = e.target.closest('[data-ficha]'); if(f){ e.stopPropagation(); abrirFicha(f.dataset.ficha); return; }
   const t = e.target.closest('[data-inv]'); if(!t) return;
   venderArticulo(invDe(t.dataset.inv), t);
 });
@@ -3138,7 +3211,7 @@ function procesarEscaneo(code){
   const hojaAbierta = [...document.querySelectorAll('.sheet')].some(s=>!s.hidden);
   if(view==='inventario' || view==='proveedores'){
     if(hojaAbierta) return;
-    if(a){ if(view!=='inventario') go('inventario'); abrirArticulo(a.codigo); }
+    if(a){ if(view!=='inventario') go('inventario'); abrirFicha(a.codigo); }
     else { toast('Código nuevo: '+code+'. Llena los datos para darlo de alta.'); nuevoArticulo({cb:code}); }
     return;
   }
@@ -3182,7 +3255,7 @@ function invRow(a){
   const tags = (porVerificar(a) ? '<span class="tag ver">Por verificar</span>' : '') + (a.activo ? '' : '<span class="tag off">No disponible</span>');
   return `<button class="salerow invrow" data-art="${esc(a.codigo)}">${fotoBox(a)}<span class="what"><b>${esc(a.producto)}</b><small>${esc(a.codigo)} · ${esc(a.categoria)}${tags}</small></span><span class="amt num">${p>0?money0(p):'—'}${ex}</span></button>`;
 }
-$('invLista').addEventListener('click', e=>{ const b = e.target.closest('[data-art]'); if(b) abrirArticulo(b.dataset.art); });
+$('invLista').addEventListener('click', e=>{ const b = e.target.closest('[data-art]'); if(b) abrirFicha(b.dataset.art); });
 $('invBuscar').addEventListener('input', pintarInventario);
 $('invFiltro').addEventListener('click', e=>{ const b = e.target.closest('[data-f]'); if(!b) return; invFiltro = b.dataset.f; pintarInventario(); });
 $('invCat').addEventListener('change', ()=>{ invCatSel = $('invCat').value; pintarInventario(); });
@@ -3197,7 +3270,7 @@ function opcionesProv(sel, actual){
 }
 function abrirArticulo(cod){ const a = invDe(cod); if(!a) return; arSel = a.codigo; llenarArt(a); openSheet('sh-art'); cargarMovs(a.codigo); }
 function nuevoArticulo(pre){
-  arSel = null;
+  arSel = null; fiDesde = null;
   llenarArt(Object.assign({codigo:'', producto:'', categoria:invCatSel||'', unidad:'pieza', existencia:null, precio:null, oferta:null, costo:null, altura:null, proveedor:null, cb:'', foto:'', notas:'', activo:true}, pre));
   openSheet('sh-art'); setTimeout(()=>$('arNom').focus(), 80);
 }
@@ -3281,6 +3354,8 @@ $('arGuardar').onclick = async ()=>{
       a = (await api('foto', {codigo:a.codigo, foto:path})).art; ponerArt(a); arFotoBlob = null;
     }
     closeSheet('sh-art'); toast(arSel ? 'Artículo guardado' : 'Alta lista: '+a.codigo); refrescarInv();
+    if(fiDesde && fiDesde===a.codigo) abrirFicha(a.codigo);
+    fiDesde = null;
   }catch(e){
     err.textContent = (a ? 'El artículo se guardó, pero la foto no se subió: ' : '') + (e.status===0 ? 'sin internet.' : e.message);
     if(a){ arSel = a.codigo; refrescarInv(); }
@@ -3302,6 +3377,65 @@ $('arVender').onclick = ()=>{ const a = invDe(arSel); if(!a) return; closeSheet(
 $('arEtiq').onclick = ()=>{ const a = invDe(arSel); if(a) abrirEtiquetas([a], a.producto); };
 $('arEntrada').onclick = ()=>abrirMov('entrada');
 $('arConteo').onclick = ()=>abrirMov('conteo');
+
+/* Ficha del artículo: consulta con foto grande */
+let fiSel = null, fiDesde = null;
+function abrirFicha(cod){
+  const a = invDe(cod); if(!a) return;
+  fiSel = a.codigo;
+  const u = fotoUrl(a.foto), box = $('fiFoto');
+  box.innerHTML = IC_CAJA + (u ? `<img src="${esc(u)}" alt="Foto de ${esc(a.producto)}" decoding="async" onerror="this.remove();this.parentNode&&this.parentNode.classList.add('sinfoto')">` : '');
+  box.classList.toggle('sinfoto', !u); box.disabled = !u;
+  $('fiTags').innerHTML = (porVerificar(a) ? '<span class="tag ver">Por verificar</span>' : '') + (a.activo ? '' : '<span class="tag off">No disponible para vender</span>');
+  $('fiNom').textContent = a.producto;
+  $('fiCod').textContent = a.codigo;
+  const p = precioDe(a);
+  $('fiPre').innerHTML = !(p>0) ? '<span class="sin">Sin precio · se pide al vender</span>'
+    : (a.oferta>0 && a.precio>a.oferta ? `<s>${money0(a.precio)}</s>${money0(a.oferta)}<span class="of">Oferta</span>` : money0(p));
+  const ex = $('fiEx'), uni = n => a.unidad + (n===1 ? '' : a.unidad==='pieza' ? 's' : a.unidad==='par' ? 'es' : '');
+  if(a.existencia==null){ ex.className = 'fiex'; ex.textContent = 'Existencia sin contar'; }
+  else {
+    const d = disponible(a), t = enTickets(a.codigo);
+    ex.className = 'fiex' + (d<=0 ? ' agot' : d<=2 ? ' poco' : '');
+    ex.innerHTML = (a.existencia<=0 ? 'Agotado' : `${fmtN(a.existencia)} ${esc(uni(a.existencia))} en existencia`)
+      + (t>0 ? `<small>${fmtN(t)} en tickets abiertos · ${d>0 ? 'quedan '+fmtN(d) : 'no quedan más'}</small>` : '');
+  }
+  const pv = a.proveedor ? provs.find(x=>x.id===a.proveedor) : null, tel = pv ? soloDig(pv.telefono) : '';
+  const filas = [
+    ['Categoría', esc(a.categoria)],
+    a.altura ? ['Altura', fmtN(a.altura)+' cm'] : null,
+    ['Unidad', esc(a.unidad)],
+    pv ? ['Proveedor', esc(pv.nombre) + (tel ? ` · <a href="tel:${tel}">${esc(pv.telefono)}</a>` : '')] : null,
+    a.cb ? ['Código del fabricante', `<span class="num">${esc(a.cb)}</span>`] : null,
+    a.notas ? ['Notas', esc(a.notas)] : null
+  ].filter(Boolean);
+  $('fiDatos').innerHTML = filas.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('fiBC').innerHTML = barcodeSVG(bcDato(a)) + `<div>${esc(bcDato(a))}</div>`;
+  $('fiVender').textContent = view==='venta' ? 'Agregar al ticket' : 'Agregar a la venta';
+  $('fiVender').disabled = !a.activo;
+  openSheet('sh-ficha');
+  $('sh-ficha').querySelector('.card').scrollTop = 0;
+}
+$('fiFoto').onclick = ()=>{
+  const a = invDe(fiSel), img = $('fiFoto').querySelector('img'); if(!a || !img) return;
+  $('visorImg').src = img.src; $('visorImg').alt = 'Foto de ' + a.producto;
+  $('visorPie').textContent = a.producto + ' · ' + a.codigo;
+  $('visor').hidden = false; $('visorX').focus();
+};
+function cerrarVisor(){ $('visor').hidden = true; $('visorImg').removeAttribute('src'); }
+$('visor').onclick = cerrarVisor;
+$('fiVender').onclick = ()=>{ const a = invDe(fiSel); if(!a) return; closeSheet('sh-ficha'); if(view!=='venta') go('venta'); venderArticulo(a); };
+$('fiEditar').onclick = ()=>{ const cod = fiSel; closeSheet('sh-ficha'); abrirArticulo(cod); fiDesde = cod; };
+$('fiEtiq').onclick = ()=>{ const a = invDe(fiSel); if(!a) return; closeSheet('sh-ficha'); abrirEtiquetas([a], a.producto); };
+/* En la computadora: clic derecho sobre un artículo de la venta también abre su ficha */
+$('igrid').addEventListener('contextmenu', e=>{ const t = e.target.closest('[data-inv]'); if(!t) return; e.preventDefault(); abrirFicha(t.dataset.inv); });
+/* Esc cierra la foto o la ventana abierta */
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  if(!$('visor').hidden){ cerrarVisor(); e.preventDefault(); return; }
+  const abiertas = [...document.querySelectorAll('.sheet')].filter(x=>!x.hidden);
+  if(abiertas.length){ abiertas[abiertas.length-1].hidden = true; e.preventDefault(); }
+});
 
 /* Entrada de mercancía / conteo físico */
 let mvTipo = 'entrada';
@@ -3491,6 +3625,11 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 $('nuevaVersion').onclick = ()=>location.reload();
 });
 </script>
+<div class="visor" id="visor" hidden role="dialog" aria-label="Foto del artículo">
+  <img id="visorImg" alt="">
+  <div class="visorpie" id="visorPie"></div>
+  <button type="button" class="visorx" id="visorX" aria-label="Cerrar foto"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 <div id="printArea" aria-hidden="true"></div>
 </body>
 </html>
