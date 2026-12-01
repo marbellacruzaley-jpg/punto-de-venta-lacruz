@@ -15,6 +15,8 @@ Punto de venta para celular. Registra las ventas de artículos religiosos, impri
 | `supabase-actualizacion-egresos-cortes.sql` | Agrega egresos y cortes a una base que ya funciona (no borra nada) |
 | `supabase-actualizacion-apartados.sql` | Agrega los apartados a una base que ya funciona (no borra nada) |
 | `supabase-actualizacion-fondo.sql` | Agrega el fondo de caja inicial a una base que ya funciona (no borra nada) |
+| `supabase-actualizacion-inventario.sql` | Crea el inventario de productos y carga los 64 artículos (no borra nada; se puede volver a ejecutar) |
+| `fotos/` | Fotografías de los artículos del inventario (código del artículo + `.webp`) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | App instalable y carga instantánea en el celular |
 
 ## Entrar e instalar en el celular
@@ -77,6 +79,14 @@ Al abrir, en el Resumen toca **Registrar** en «Fondo de caja inicial» y escrib
 - El fondo **no es venta ni ingreso**: no cambia el total vendido ni el neto.
 - **Efectivo en caja = fondo inicial + ventas en efectivo − gastos en efectivo.** Es lo que debe haber en la caja al cerrar.
 - El corte guarda el fondo del día y el ticket imprime «Fondo inicial» y «EFECTIVO EN CAJA». Si el fondo se corrige después del corte, aparece «Hubo cambios después del corte» para actualizarlo.
+
+## Inventario de productos
+
+Tabla `inventario` en Supabase (Table Editor ▸ `inventario`), cargada el 30/11/2026 con 64 artículos: 55 imágenes religiosas y 9 de cirios y velas.
+
+- Cada artículo tiene código (por ejemplo `TC-IMA-0041`), nombre, categoría, altura, existencia, unidad, precio regular, precio de oferta, notas y su fotografía en `fotos/<código>.webp`.
+- 40 imágenes están marcadas como **identificación provisional**: falta verificar nombre, cantidad y precio.
+- Importe del inventario con precio: $28,895 a precio regular ($28,855 con oferta).
 
 ## Corte del día y corte mensual
 

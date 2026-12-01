@@ -339,6 +339,32 @@ grant select on public.cortes to authenticated;
 drop policy if exists leer_cortes on public.cortes;
 create policy leer_cortes on public.cortes for select to authenticated using (public.es_activo());
 
+-- ---------- Inventario de productos (los datos se cargan con supabase-actualizacion-inventario.sql) ----------
+create table if not exists public.inventario (
+  codigo           text primary key,
+  producto         text not null,
+  categoria        text not null,
+  altura_cm        numeric(6,1),
+  existencia       numeric(10,2) check (existencia is null or existencia >= 0),
+  unidad           text not null default 'pieza',
+  precio           numeric(12,2) check (precio is null or precio >= 0),
+  precio_oferta    numeric(12,2) check (precio_oferta is null or precio_oferta >= 0),
+  foto             text,
+  notas            text,
+  activo           boolean not null default true,
+  creado           timestamptz not null default now(),
+  actualizado      timestamptz not null default now()
+);
+alter table public.inventario enable row level security;
+revoke all on public.inventario from anon;
+revoke insert, update, delete, truncate on public.inventario from authenticated;
+grant select on public.inventario to authenticated;
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'inventario' and policyname = 'leer_inventario') then
+    create policy leer_inventario on public.inventario for select to authenticated using (public.es_activo());
+  end if;
+end $$;
+
 -- ---------- Fondo de caja inicial (uno por día; no es venta ni ingreso) ----------
 create table if not exists public.fondos (
   dia             date primary key,
