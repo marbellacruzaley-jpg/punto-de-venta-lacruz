@@ -16,7 +16,7 @@ Punto de venta para celular. Registra las ventas de artículos religiosos, impri
 | `supabase-actualizacion-apartados.sql` | Agrega los apartados a una base que ya funciona (no borra nada) |
 | `supabase-actualizacion-fondo.sql` | Agrega el fondo de caja inicial a una base que ya funciona (no borra nada) |
 | `supabase-actualizacion-inventario.sql` | Crea el inventario de productos y carga los 64 artículos (no borra nada; se puede volver a ejecutar) |
-| `fotos/` | Fotografías de los artículos del inventario (código del artículo + `.webp`) |
+| `supabase-actualizacion-inventario-2.sql` | Proveedores, fotos en Supabase Storage, movimientos y descuento de existencia al vender (no borra nada) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | App instalable y carga instantánea en el celular |
 
 ## Entrar e instalar en el celular
@@ -82,11 +82,26 @@ Al abrir, en el Resumen toca **Registrar** en «Fondo de caja inicial» y escrib
 
 ## Inventario de productos
 
-Tabla `inventario` en Supabase (Table Editor ▸ `inventario`), cargada el 30/11/2026 con 64 artículos: 55 imágenes religiosas y 9 de cirios y velas.
+Menú ▸ **Inventario**. Se cargó el 30/11/2026 con 64 artículos (55 imágenes religiosas y 9 de cirios y velas); 40 imágenes quedaron **por verificar** (falta nombre, existencia o precio).
 
-- Cada artículo tiene código (por ejemplo `TC-IMA-0041`), nombre, categoría, altura, existencia, unidad, precio regular, precio de oferta, notas y su fotografía en `fotos/<código>.webp`.
-- 40 imágenes están marcadas como **identificación provisional**: falta verificar nombre, cantidad y precio.
-- Importe del inventario con precio: $28,895 a precio regular ($28,855 con oferta).
+- **Nuevo artículo**: nombre, categoría, precio, oferta, costo, altura, proveedor, código de barras del fabricante (opcional) y existencia inicial. El código se asigna solo (por ejemplo `TC-IMA-0056`).
+- **Foto**: en la ficha del artículo, toca el cuadro de la foto para tomarla con la cámara o elegirla de la galería. Se reduce sola y se guarda en Supabase Storage (carpeta `fotos`).
+- **Subir fotos**: selecciona varias fotos a la vez; cada archivo debe llamarse como el código del artículo (`TC-IMA-0041.webp`) y se acomoda solo.
+- **Entrada de mercancía** (suma piezas, con proveedor y nota) y **Conteo físico** (deja la existencia en lo contado). Cada movimiento queda registrado con quién, cuándo y por qué.
+- **Vender**: en la pantalla de venta aparecen pestañas por categoría con fotos, precio y piezas disponibles. Cada venta descuenta la existencia; si se cancela la venta, se regresa. Si se vende algo sin existencia, avisa pero no impide la venta.
+- Filtros: **Por verificar** y **Agotados**; búsqueda por nombre, código o categoría.
+
+## Códigos de barras y lector
+
+- **Etiquetas**: en Inventario ▸ **Etiquetas** (los artículos de la lista) o en la ficha de un artículo ▸ **Imprimir etiqueta**. Una por artículo o tantas como su existencia.
+  - **Hoja carta**: 30 etiquetas de 2.6 × 1 pulgadas (tipo 5160); también sirve papel normal para recortar.
+  - **Mini impresora**: una debajo de otra, con nombre, precio y código.
+- El código de barras es Code 128 con el código del artículo sin guiones (`TC-IMA-0041` → `TCIMA0041`).
+- **Lector** (USB o Bluetooth, modo teclado): en la pantalla de venta, escanea y el artículo se agrega al ticket. En Inventario, escanear abre la ficha; si el código no existe, abre un artículo nuevo con ese código de barras. También reconoce el código de barras del fabricante si se guardó en la ficha.
+
+## Proveedores
+
+Menú ▸ **Proveedores**: nombre, contacto, teléfono, correo, dirección y notas, con botones de llamar, WhatsApp y correo. En la ficha de cada artículo se elige su proveedor; la ficha del proveedor muestra qué artículos surte.
 
 ## Corte del día y corte mensual
 
