@@ -17,6 +17,7 @@ Punto de venta para celular. Registra las ventas de artículos religiosos, impri
 | `supabase-actualizacion-fondo.sql` | Agrega el fondo de caja inicial a una base que ya funciona (no borra nada) |
 | `supabase-actualizacion-inventario.sql` | Crea el inventario de productos y carga los 64 artículos (no borra nada; se puede volver a ejecutar) |
 | `supabase-actualizacion-inventario-2.sql` | Proveedores, fotos en Supabase Storage, movimientos y descuento de existencia al vender (no borra nada) |
+| `supabase-actualizacion-inventario-3.sql` | Carga 35 artículos nuevos del 2 dic 2026: 27 Accesorios religiosos (TC-ACC-0001 a 0027) y 8 Cirios y velas (TC-CIR-0010 a 0017). No borra nada; se puede volver a ejecutar. Las fotos se suben después en Inventario ▸ «Subir fotos» |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | App instalable y carga instantánea en el celular |
 
 ## Entrar e instalar en el celular
