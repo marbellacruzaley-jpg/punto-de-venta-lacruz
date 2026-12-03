@@ -21,6 +21,7 @@ Punto de venta para celular. Registra las ventas de artículos religiosos, impri
 | `supabase-actualizacion-inventario-4.sql` | Carga 62 artículos nuevos (registros 100 a 161): Pulseras TC-PUL-0001 a 0029, Llaveros TC-LLA-0001 a 0024, Libros TC-LIB-0001 a 0006, Collares TC-COL-0001, Veladoras TC-VEL-0001 y Bautismo TC-BAU-0001, con foto. También pone foto a los 35 del inventario 3 que no la tengan. No borra nada; se puede volver a ejecutar |
 | `supabase-actualizacion-categorias-1.sql` | Pasa a «Pulseras» (3) y «Llaveros» (14) los artículos del inventario 3 que estaban en «Accesorios religiosos». Conserva sus códigos TC-ACC |
 | `supabase-actualizacion-categorias-2.sql` | Pasa a «Collares» TC-ACC-0001 y 0015, y a «Pulseras» el decenario TC-ACC-0018. Conserva sus códigos |
+| `supabase-actualizacion-categorias-3.sql` | Pasa los 6 cuadros (TC-ACC-0019 a 0024) a la categoría «Cuadros». Conserva sus códigos |
 | `fotos/` | Fotos de los artículos de los inventarios 3 y 4 (nombre = código, .webp de 900 px). La caja las muestra directo desde GitHub Pages; una foto que se cambie desde la caja se guarda en Supabase Storage y reemplaza a esta |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | App instalable y carga instantánea en el celular |
 
