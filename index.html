@@ -3085,6 +3085,7 @@ function stockTxt(a){
 function fotoUrl(path){
   if(!path) return '';
   if(/^https?:/.test(path)) return path;
+  if(/^fotos\/[\w.-]+$/.test(path)) return path;   // fotos guardadas en este repositorio (GitHub Pages)
   return window.POS_CONFIG ? window.POS_CONFIG.url + '/storage/v1/object/public/fotos/' + encodeURIComponent(path) : '';
 }
 function fotoTag(a){
