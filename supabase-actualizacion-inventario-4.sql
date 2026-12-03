@@ -110,5 +110,3 @@ select 'inventario 4 listo' as resultado,
        (select coalesce(sum(i.existencia * i.precio), 0) from public.inventario i join _inv4 d using (codigo)) as importe_nuevos,
        (select count(*) from public.inventario where codigo in ('TC-ACC-0001', 'TC-ACC-0002', 'TC-ACC-0003', 'TC-ACC-0004', 'TC-ACC-0005', 'TC-ACC-0006', 'TC-ACC-0007', 'TC-ACC-0008', 'TC-ACC-0009', 'TC-ACC-0010', 'TC-ACC-0011', 'TC-ACC-0012', 'TC-ACC-0013', 'TC-ACC-0014', 'TC-ACC-0015', 'TC-ACC-0016', 'TC-ACC-0017', 'TC-ACC-0018', 'TC-ACC-0019', 'TC-ACC-0020', 'TC-ACC-0021', 'TC-ACC-0022', 'TC-ACC-0023', 'TC-ACC-0024', 'TC-ACC-0025', 'TC-ACC-0026', 'TC-ACC-0027', 'TC-CIR-0010', 'TC-CIR-0011', 'TC-CIR-0012', 'TC-CIR-0013', 'TC-CIR-0014', 'TC-CIR-0015', 'TC-CIR-0016', 'TC-CIR-0017') and foto is not null) as inv3_con_foto_de_35,
        (select count(*) from public.ventas) as ventas_intactas;
-
-drop table if exists _inv4;
