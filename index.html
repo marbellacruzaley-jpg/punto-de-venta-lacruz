@@ -431,6 +431,18 @@ textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;backg
 .pvarts b{color:var(--ink)}
 .etprev{display:flex;justify-content:center}
 .etprev .lbl{width:252px;height:96px;border:1px dashed var(--line);border-radius:6px;background:#fff;color:#000}
+.etprev.t60 .lbl{width:168px;height:64px;padding:3px 7px 2px;gap:1px}
+.etprev.t60 .lbl .ln{font-size:8.5px}.etprev.t60 .lbl svg{height:28px}.etprev.t60 .lbl .lc{font-size:7.5px}
+.etprev.t80 .lbl{width:168px;height:48px;padding:2px 7px 1px;gap:1px}
+.etprev.t80 .lbl .ln{font-size:8px}.etprev.t80 .lbl svg{height:21px}.etprev.t80 .lbl .lc{font-size:7px}
+.seg.seg3{grid-template-columns:repeat(3,1fr)}
+.seg.seg3 button small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+.etcats{display:flex;flex-wrap:wrap;gap:6px}
+.etcats button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 12px;font-weight:700;font-size:.85rem}
+.etcats button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.etcats button small{font-weight:500;opacity:.85}
+.etcatsbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.etcatsbar button{border:0;background:none;color:var(--accent);font-weight:700;font-size:.85rem;padding:4px}
 /* Ficha del artículo */
 .itile .ver{position:absolute;top:8px;left:8px;z-index:2;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--accent);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .itile .ver svg{width:18px;height:18px}
@@ -474,7 +486,7 @@ textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;backg
 .visor img{max-width:100%;max-height:calc(100% - 48px);object-fit:contain;border-radius:6px}
 .visorpie{color:#fff;font-weight:700;margin-top:12px;text-align:center}
 .visorx{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;border:0;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
-/* Etiquetas para imprimir (hoja carta tipo 5160: 3 × 10 de 2.625 × 1 pulgadas) */
+/* Etiquetas para imprimir: hoja carta de 30 (tipo 5160, 3 × 10 de 2.625 × 1 pulgadas), 60 (tipo 5195) u 80 (tipo 5167) */
 #printArea{display:none}
 .lbl{box-sizing:border-box;padding:6px 11px 4px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#000}
 .lbl .ln{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:10.5px;line-height:1.1}
@@ -492,6 +504,19 @@ textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;backg
   .hoja .lbl .ln{font-size:7.5pt}
   .hoja .lbl svg{height:.42in}
   .hoja .lbl .lc{font-size:7pt}
+  /* 60 por hoja: 4 × 15 de 1.75 × 0.66 pulgadas (tipo 5195) · 80 por hoja: 4 × 20 de 1.75 × 0.5 pulgadas (tipo 5167) */
+  .hoja.t60,.hoja.t80{padding:.5in .3in 0;grid-template-columns:repeat(4,1.75in);column-gap:.3in}
+  .hoja.t60{grid-auto-rows:.6667in}
+  .hoja.t80{grid-auto-rows:.5in}
+  .hoja.t60 .lbl,.hoja.t80 .lbl{width:1.75in;gap:.01in}
+  .hoja.t60 .lbl{height:.6667in;padding:.035in .08in .02in}
+  .hoja.t60 .lbl .ln{font-size:6pt}
+  .hoja.t60 .lbl svg{height:.29in}
+  .hoja.t60 .lbl .lc{font-size:5.5pt}
+  .hoja.t80 .lbl{height:.5in;padding:.025in .08in .01in}
+  .hoja.t80 .lbl .ln{font-size:5.5pt}
+  .hoja.t80 .lbl svg{height:.22in}
+  .hoja.t80 .lbl .lc{font-size:5pt}
 }
 /* Pantalla de venta: menú de productos a la izquierda, tickets a la derecha */
 body.en-venta{overflow:hidden}
@@ -1180,6 +1205,18 @@ body.en-venta .exito .exbtns button.x{flex:0 0 36px;width:36px}
     <div class="seg seg2" id="etDonde">
       <button type="button" data-d="hoja" aria-pressed="true">Hoja carta</button>
       <button type="button" data-d="mini" aria-pressed="false">Mini impresora</button>
+    </div>
+    <div id="etTamBox">
+      <div class="eyebrow">Tamaño de etiqueta</div>
+      <div class="seg seg3" id="etTam">
+        <button type="button" data-t="30" aria-pressed="true">Normal<small>30 por hoja</small></button>
+        <button type="button" data-t="60" aria-pressed="false">Chica<small>60 por hoja</small></button>
+        <button type="button" data-t="80" aria-pressed="false">Mini<small>80 por hoja</small></button>
+      </div>
+    </div>
+    <div id="etCatBox" hidden>
+      <div class="etcatsbar"><div class="eyebrow">Categorías</div><span><button type="button" id="etCatTodas">Todas</button><button type="button" id="etCatNinguna">Ninguna</button></span></div>
+      <div class="etcats" id="etCats"></div>
     </div>
     <p class="help" id="etRes"></p>
     <div class="etprev" id="etPrev"></div>
@@ -3261,7 +3298,11 @@ $('invBuscar').addEventListener('input', pintarInventario);
 $('invFiltro').addEventListener('click', e=>{ const b = e.target.closest('[data-f]'); if(!b) return; invFiltro = b.dataset.f; pintarInventario(); });
 $('invCat').addEventListener('change', ()=>{ invCatSel = $('invCat').value; pintarInventario(); });
 $('invNuevo').onclick = ()=>nuevoArticulo({});
-$('invEtiq').onclick = ()=>{ const l = invFiltrados(); if(!l.length){ toast('No hay artículos en la lista.'); return; } abrirEtiquetas(l, 'Artículos de la lista ('+l.length+')'); };
+$('invEtiq').onclick = ()=>{
+  const cat = invCatSel; invCatSel = ''; const l = invFiltrados(); invCatSel = cat;
+  if(!l.length){ toast('No hay artículos en la lista.'); return; }
+  abrirEtiquetas(l, 'Elige las categorías y el tamaño. Artículos de la lista: '+l.length+'.', cat);
+};
 
 /* Hoja del artículo */
 let arSel = null, arFotoBlob = null, arFotoUrl = null;
@@ -3546,28 +3587,55 @@ function etiquetaHTML(a){
   const p = precioDe(a);
   return `<div class="lbl"><div class="ln"><b>${esc(a.producto)}</b>${p>0?`<span>${money0(p)}</span>`:''}</div>${barcodeSVG(bcDato(a))}<div class="lc">${esc(a.codigo)}</div></div>`;
 }
-let etLista = [], etCuantas = '1', etDonde = 'hoja';
+let etLista = [], etCuantas = '1', etDonde = 'hoja', etTam = String(lsGet('pos_et_tam', '30')), etCatsSel = new Set();
+const ET_TAM = {
+  '30': {porHoja:30, txt:'carta de 30 etiquetas (2.6 × 1 pulgadas, tipo 5160)'},
+  '60': {porHoja:60, txt:'carta de 60 etiquetas (1.75 × 0.66 pulgadas, tipo 5195)'},
+  '80': {porHoja:80, txt:'carta de 80 etiquetas (1.75 × 0.5 pulgadas, tipo 5167)'}
+};
+if(!ET_TAM[etTam]) etTam = '30';
 function copiasDe(a){ return etCuantas==='ex' && a.existencia>0 ? Math.min(200, Math.ceil(a.existencia)) : 1; }
-function abrirEtiquetas(lista, de){
+const etCats = () => [...new Set(etLista.map(a=>a.categoria||'Sin categoría'))].sort((a,b)=>a.localeCompare(b,'es'));
+const etElegidos = () => etCats().length>1 ? etLista.filter(a=>etCatsSel.has(a.categoria||'Sin categoría')) : etLista;
+/* catSel: categoría que se preselecciona (la del filtro del inventario); vacío = todas */
+function abrirEtiquetas(lista, de, catSel){
   etLista = lista; $('etDe').textContent = de;
-  $('etPrev').innerHTML = etiquetaHTML(lista[0]);
+  const cats = etCats();
+  etCatsSel = new Set(catSel && cats.includes(catSel) ? [catSel] : cats);
   pintarEtiq(); openSheet('sh-etiq');
 }
 function pintarEtiq(){
   $('etCuantas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.c===etCuantas)));
   $('etDonde').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.d===etDonde)));
-  const n = etLista.reduce((s,a)=>s+copiasDe(a),0), hojas = Math.ceil(n/30);
-  $('etRes').textContent = `${n} etiqueta${n===1?'':'s'}` + (etDonde==='hoja' ? ` · ${hojas} hoja${hojas===1?'':'s'} carta de 30 etiquetas (2.6 × 1 pulgadas, tipo 5160). También sirve papel normal para recortar.` : ' en la mini impresora, una debajo de otra.');
-  const sinPrecio = etLista.filter(a=>!(precioDe(a)>0)).length;
+  $('etTam').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.t===etTam)));
+  $('etTamBox').hidden = etDonde!=='hoja';
+  const cats = etCats();
+  $('etCatBox').hidden = cats.length<2;
+  if(cats.length>1) $('etCats').innerHTML = cats.map(c=>{ const k = etLista.filter(a=>(a.categoria||'Sin categoría')===c).length;
+    return `<button type="button" data-cat="${esc(c)}" aria-pressed="${etCatsSel.has(c)}">${esc(c)} <small>${k}</small></button>`; }).join('');
+  const lista = etElegidos(), t = ET_TAM[etTam];
+  const prev = $('etPrev'); prev.className = 'etprev' + (etDonde==='hoja' && etTam!=='30' ? ' t'+etTam : '');
+  prev.innerHTML = lista.length ? etiquetaHTML(lista[0]) : '';
+  const n = lista.reduce((s,a)=>s+copiasDe(a),0), hojas = Math.ceil(n/t.porHoja);
+  $('etImprimir').disabled = !n;
+  if(!n){ $('etRes').textContent = 'Elige al menos una categoría.'; return; }
+  $('etRes').textContent = `${n} etiqueta${n===1?'':'s'}` + (etDonde==='hoja' ? ` · ${hojas} hoja${hojas===1?'':'s'} ${t.txt}. También sirve papel normal para recortar.` : ' en la mini impresora, una debajo de otra.');
+  const sinPrecio = lista.filter(a=>!(precioDe(a)>0)).length;
   if(sinPrecio) $('etRes').textContent += ` ${sinPrecio} sin precio: la etiqueta sale sin precio.`;
 }
 $('etCuantas').addEventListener('click', e=>{ const b = e.target.closest('[data-c]'); if(b){ etCuantas = b.dataset.c; pintarEtiq(); } });
 $('etDonde').addEventListener('click', e=>{ const b = e.target.closest('[data-d]'); if(b){ etDonde = b.dataset.d; pintarEtiq(); } });
+$('etTam').addEventListener('click', e=>{ const b = e.target.closest('[data-t]'); if(b){ etTam = b.dataset.t; lsSet('pos_et_tam', etTam); pintarEtiq(); } });
+$('etCats').addEventListener('click', e=>{ const b = e.target.closest('[data-cat]'); if(!b) return; const c = b.dataset.cat; etCatsSel.has(c) ? etCatsSel.delete(c) : etCatsSel.add(c); pintarEtiq(); });
+$('etCatTodas').onclick = ()=>{ etCatsSel = new Set(etCats()); pintarEtiq(); };
+$('etCatNinguna').onclick = ()=>{ etCatsSel = new Set(); pintarEtiq(); };
 $('etImprimir').onclick = ()=>{
-  const todas = []; etLista.forEach(a=>{ for(let i=0; i<copiasDe(a); i++) todas.push(a); });
+  const todas = []; etElegidos().forEach(a=>{ for(let i=0; i<copiasDe(a); i++) todas.push(a); });
+  if(!todas.length) return;
   if(etDonde==='mini'){ imprimirEtiquetasMini(todas); return; }
-  const hojas = []; for(let i=0; i<todas.length; i+=30) hojas.push(todas.slice(i, i+30));
-  $('printArea').innerHTML = hojas.map(h=>`<div class="hoja">${h.map(etiquetaHTML).join('')}</div>`).join('');
+  const por = ET_TAM[etTam].porHoja, cls = etTam==='30' ? 'hoja' : 'hoja t'+etTam;
+  const hojas = []; for(let i=0; i<todas.length; i+=por) hojas.push(todas.slice(i, i+por));
+  $('printArea').innerHTML = hojas.map(h=>`<div class="${cls}">${h.map(etiquetaHTML).join('')}</div>`).join('');
   closeSheet('sh-etiq');
   document.body.classList.add('imprimiendo');
   setTimeout(()=>window.print(), 60);

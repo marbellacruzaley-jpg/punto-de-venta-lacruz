@@ -101,7 +101,11 @@ Menú ▸ **Inventario**. Se cargó el 30/11/2026 con 64 artículos (55 imágene
 ## Códigos de barras y lector
 
 - **Etiquetas**: en Inventario ▸ **Etiquetas** (los artículos de la lista) o en la ficha de un artículo ▸ **Imprimir etiqueta**. Una por artículo o tantas como su existencia.
-  - **Hoja carta**: 30 etiquetas de 2.6 × 1 pulgadas (tipo 5160); también sirve papel normal para recortar.
+  - **Categorías**: desde Inventario ▸ Etiquetas se eligen una o varias categorías (botones **Todas** y **Ninguna**). Si el inventario estaba filtrado por una categoría, esa queda elegida.
+  - **Hoja carta**, tres tamaños (se recuerda el último que usaste); también sirve papel normal para recortar:
+    - **Normal**: 30 por hoja, 2.6 × 1 pulgadas (tipo 5160).
+    - **Chica**: 60 por hoja, 1.75 × 0.66 pulgadas (tipo 5195).
+    - **Mini**: 80 por hoja, 1.75 × 0.5 pulgadas (tipo 5167).
   - **Mini impresora**: una debajo de otra, con nombre, precio y código.
 - El código de barras es Code 128 con el código del artículo sin guiones (`TC-IMA-0041` → `TCIMA0041`).
 - **Lector** (USB o Bluetooth, modo teclado): en la pantalla de venta, escanea y el artículo se agrega al ticket. En Inventario, escanear abre la ficha; si el código no existe, abre un artículo nuevo con ese código de barras. También reconoce el código de barras del fabricante si se guardó en la ficha.
