@@ -378,6 +378,22 @@ input[type=search],input[type=tel]{border:1px solid var(--line);background:var(-
 .mtabs::-webkit-scrollbar{display:none}
 .mtabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.8rem;color:var(--muted);white-space:nowrap}
 .mtabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mtabs button{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px}
+.tico{position:relative;width:26px;height:26px;border-radius:50%;overflow:hidden;background:var(--gold-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.tico svg{width:16px;height:16px}
+.tico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mtabs button[aria-selected=true] .tico{box-shadow:0 0 0 2px var(--accent-ink)}
+.msec{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 2px 7px;display:flex;align-items:center;gap:8px}
+.msec::after{content:"";flex:1;height:1px;background:var(--line)}
+.msec.div{margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}
+.msec[hidden]{display:none}
+.tile .ico{position:relative;overflow:hidden}
+.tile .ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .ico.conf{box-shadow:0 0 0 2px var(--gold-soft)}
+.ctile{padding:6px 6px 8px}
+.ctile .foto{width:100%;aspect-ratio:1;border-radius:10px;margin-bottom:4px}
+.ctile .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ctile .st{font-size:.68rem;font-weight:700;color:var(--muted)}
 #mBuscar{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface);font-size:.9rem;width:100%}
 .grid[hidden]{display:none}
 .foto{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--surface-2);color:var(--muted)}
@@ -671,7 +687,10 @@ body.en-venta .exito .exbtns button.x{flex:0 0 36px;width:36px}
           <div class="mtabs" id="mTabs" role="tablist"></div>
           <input type="search" id="mBuscar" placeholder="Buscar artículo o código" autocomplete="off" enterkeyhint="search">
         </div>
+        <div class="msec" id="secRap" hidden>Venta rápida</div>
         <div class="grid" id="grid"></div>
+        <div class="msec div" id="secCat" hidden>Inventario por categoría</div>
+        <div class="grid cgrid" id="cgrid" hidden></div>
         <div class="grid igrid" id="igrid" hidden></div>
       </div>
       <aside class="tk" aria-label="Tickets">
@@ -2104,7 +2123,7 @@ function vibrar(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e)
 function renderGrid(){
   $('grid').innerHTML = BASE.map(([k])=>{
     const p = cfg.productos[k];
-    return `<button class="tile" data-k="${k}"><span class="qty" hidden></span><span class="menos" data-menos="${k}" role="button" aria-label="Quitar uno" hidden>−</span><span class="ico">${ICONS[k]}</span><span class="nm">${esc(p.nombre)}</span>${esFijo(k)?`<span class="pr num">${money(p.precio)}</span>`:OPCIONES[k]?`<span class="pr num">${OPCIONES[k].map(x=>money(x).replace('.00','')).join(' · ')}</span>`:'<span class="pr var">Poner precio</span>'}</button>`;
+    return `<button class="tile" data-k="${k}"><span class="qty" hidden></span><span class="menos" data-menos="${k}" role="button" aria-label="Quitar uno" hidden>−</span>${icoRap(k)}<span class="nm">${esc(p.nombre)}</span>${esFijo(k)?`<span class="pr num">${money(p.precio)}</span>`:OPCIONES[k]?`<span class="pr num">${OPCIONES[k].map(x=>money(x).replace('.00','')).join(' · ')}</span>`:'<span class="pr var">Poner precio</span>'}</button>`;
   }).join('');
   updateBadges();
   renderMenuTabs(); pintarMenu();
@@ -3153,8 +3172,25 @@ async function cargarInventario(){
   invCargando = false;
   refrescarInv();
 }
+/* Fotos de referencia para los botones rápidos y las categorías (si el artículo no existe, se usa el primero con foto de la categoría) */
+const REF_CAT = {'Pulseras':'TC-PUL-0011', 'Llaveros':'TC-LLA-0007', 'Libros':'TC-LIB-0001', 'Libros religiosos':'TC-LIB-0025', 'Cirios y velas':'TC-CIR-0001',
+  'Imágenes religiosas':'TC-IMA-0006', 'Collares':'TC-COL-0001', 'Bautismo':'TC-BAU-0001', 'Veladoras':'TC-VEL-0001'};
+const REF_RAP = {pulsera:['TC-PUL-0011','Pulseras'], llavero:['TC-LLA-0007','Llaveros'], libro:['TC-LIB-0006','Libros religiosos'], misal:['TC-LIB-0005','Libros'],
+  cirio:['TC-CIR-0001','Cirios y velas'], vela:['TC-CIR-0007','Cirios y velas'], imagen:['TC-IMA-0006','Imágenes religiosas'], cuadro:['','Cuadros'], rosario:['TC-PUL-0007','']};
+function fotoDeCat(cat, pref){
+  const p = pref ? invDe(pref) : null;
+  const a = p && p.foto ? p : cat ? inv.filter(x=>x.categoria===cat && x.foto).sort((x,y)=>x.codigo.localeCompare(y.codigo))[0] : null;
+  return a ? fotoUrl(a.foto) : '';
+}
+function imgTag(u){ return u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''; }
+function icoRap(k){
+  const r = REF_RAP[k], u = r ? fotoDeCat(r[1], r[0]) : '';
+  return `<span class="ico${u ? ' conf' : ''}">${ICONS[k]}${imgTag(u)}</span>`;
+}
+function actualizarIconosRap(){ $('grid').querySelectorAll('.tile[data-k]').forEach(t=>{ const i = t.querySelector('.ico'); if(i) i.outerHTML = icoRap(t.dataset.k); }); }
+const IC_RAYO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>';
 function refrescarInv(){
-  if(view==='venta'){ renderMenuTabs(); pintarMenu(); }
+  if(view==='venta'){ actualizarIconosRap(); renderMenuTabs(); pintarMenu(); }
   if(view==='inventario') pintarInventario();
   if(view==='proveedores') pintarProveedores();
 }
@@ -3165,13 +3201,19 @@ function renderMenuTabs(){
   const cats = categorias(true);
   if(mTab!=='rapidos' && !cats.includes(mTab)) mTab = 'rapidos';
   $('mHead').hidden = !cats.length;
-  $('mTabs').innerHTML = [['rapidos','Rápidos'], ...cats.map(c=>[c,c])]
-    .map(([k,l])=>`<button type="button" role="tab" data-tab="${esc(k)}" aria-selected="${k===mTab}">${esc(l)}</button>`).join('');
+  $('mTabs').innerHTML = `<button type="button" role="tab" data-tab="rapidos" aria-selected="${mTab==='rapidos'}"><span class="tico">${IC_RAYO}</span>Rápidos</button>`
+    + cats.map(c=>`<button type="button" role="tab" data-tab="${esc(c)}" aria-selected="${c===mTab}"><span class="tico">${IC_CAJA}${imgTag(fotoDeCat(c, REF_CAT[c]))}</span>${esc(c)}</button>`).join('');
 }
 function pintarMenu(){
   const qy = sinAcentos($('mBuscar').value.trim());
   const verInv = !!qy || mTab!=='rapidos';
+  const cats = categorias(true), conCats = !verInv && cats.length > 0;
   $('grid').hidden = verInv; $('igrid').hidden = !verInv;
+  $('secRap').hidden = $('secCat').hidden = $('cgrid').hidden = !conCats;
+  if(conCats) $('cgrid').innerHTML = cats.map(c=>{
+    const n = inv.filter(a=>a.activo && a.categoria===c).length, u = fotoDeCat(c, REF_CAT[c]);
+    return `<button class="tile ctile" data-cat="${esc(c)}"><span class="foto">${IC_CAJA}${imgTag(u)}</span><span class="nm">${esc(c)}</span><span class="st">${n} artículo${n===1?'':'s'}</span></button>`;
+  }).join('');
   if(!verInv) return;
   let l = inv.filter(a=>a.activo);
   if(qy){ const qn = nk(qy); l = l.filter(a=>sinAcentos(a.producto+' '+a.categoria).includes(qy) || (qn.length>=3 && (nk(a.codigo).includes(qn) || (a.cb && nk(a.cb).includes(qn))))); }
@@ -3185,6 +3227,12 @@ function itile(a){
   const pr = p>0 ? (a.oferta>0 && a.precio>a.oferta ? `<s>${money0(a.precio)}</s> ` : '') + money0(p) : '<span class="var">Poner precio</span>';
   return `<button class="tile itile" data-inv="${esc(a.codigo)}"><span class="qty" hidden></span><span class="ver" data-ficha="${esc(a.codigo)}" role="button" aria-label="Ver ficha de ${esc(a.producto)}" title="Ver ficha">${IC_INFO}</span>${fotoBox(a)}<span class="nm">${esc(a.producto)}</span><span class="pr num">${pr}</span><span class="st ${sc}">${st}</span></button>`;
 }
+$('cgrid').addEventListener('click', e=>{
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  mTab = b.dataset.cat; lsSet('pos_mtab', mTab); $('mBuscar').value = '';
+  renderMenuTabs(); pintarMenu(); $('igrid').scrollTop = 0;
+  const t = $('mTabs').querySelector('[aria-selected=true]'); if(t) t.scrollIntoView({inline:'nearest', block:'nearest'});
+});
 $('mTabs').addEventListener('click', e=>{
   const b = e.target.closest('[data-tab]'); if(!b) return;
   mTab = b.dataset.tab; lsSet('pos_mtab', mTab); $('mBuscar').value = '';
